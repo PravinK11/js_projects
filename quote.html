@@ -1,0 +1,77 @@
+<div style="height:fit-content; width: 500px; margin: auto; border: 2px solid black; border-radius: 5px;">
+<h1 style="margin-left: 70px;">Random Quote Generator</h1>
+<div style="height: fit-content; width: 450px; border: 1px solid navajowhite; margin: auto;">
+<h3 id="gQuote">"त्यागाशिवाय जीवनाला पर्याय नाही म्हनून झाडावरुन तोडल्यांचे फुलांचे अस्तित्व कधि संपत नाही."</h3>
+<h4 id="gAuthor" style="display: flex; direction: rtl; margin-right: 5px; font-style: italic;">Pravin Kadam</h4>
+</div><br><br><br>
+<div style="margin-left: 25px;">
+<form action="">
+Enter Quote: <textarea name="" id="quote" rows="4" cols="40"></textarea><br><br><br><br>
+Enter Author Name: <input type="text" id="author"><br><br><br><br>
+<!-- <button onclick="generateQuote()" style="border-radius: 10px; margin-left: 195px;">Generate Quote</button><br><br><br><br>
+<button onclick="showAll()">Show All</button> -->
+
+<button type="button" onclick="generateQuote()" style="border-radius: 10px; margin-left: 195px;">
+Generate Quote
+</button>
+
+<button type="button" onclick="showAll()">Show All</button>
+</form>
+</div>
+<div id="allQuotes" style="margin-top: 20px;"></div>
+</div>
+<script>
+    let arrQuote = JSON.parse(localStorage.getItem("quotes")) || [];
+function showQuote(){
+    if(arrQuote.length === 0) return;
+    // let getQuote=JSON.parse(localStorage.getItem("randomQuote"))
+    // sQuote=`"${getQuote.quote}"`
+    // sAuthor=`${getQuote.author}`
+    // document.getElementById("gQuote").innerText=sQuote
+    // document.getElementById("gAuthor").innerText=sAuthor
+
+    let lastQuote = arrQuote[arrQuote.length - 1];
+    document.getElementById("gQuote").innerText = `"${lastQuote.quote}"`;
+    document.getElementById("gAuthor").innerText = lastQuote.author;
+}
+function generateQuote(){
+    event.preventDefault();
+    let randomQuote={
+        quote:document.getElementById("quote").value,
+        author:document.getElementById("author").value
+    } 
+    if(randomQuote.quote === "" || randomQuote.author === ""){
+        alert("Please enter quote and author");
+        return;
+    }
+    
+    arrQuote.push(randomQuote);
+    localStorage.setItem("quotes", JSON.stringify(arrQuote))
+    showQuote()
+}
+showQuote()
+function showAll(){
+    
+// event.preventDefault();
+    // console.log("All Quotes:");
+    // arrQuote.forEach((item, index) => {
+    //     console.log(`${index + 1}. "${item.quote}" - ${item.author}`);
+    // });
+    
+    let container = document.getElementById("allQuotes");
+    container.innerHTML = ""; // clear old content
+
+    arrQuote.forEach((item, index) => {
+        container.innerHTML += `
+            <div style="border:1px solid #ccc; padding:10px; margin-bottom:10px; border-radius:5px;">
+                <p><b>${index + 1}. "${item.quote}"</b></p>
+                <p style="text-align:right; font-style:italic;">— ${item.author}</p>
+            </div>
+        `;
+    });
+
+
+    
+}
+
+</script>
